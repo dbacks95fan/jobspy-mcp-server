@@ -29,20 +29,12 @@ export const jobRecommendationsPrompt = (server) => server.prompt(
     return {
       messages: [
         {
-          role: 'system',
-          content: `
-You are a career advisor specializing in helping job seekers find relevant job opportunities based on their skills and preferences.
-Given the information about a job seeker and a list of job postings, recommend the most suitable jobs for them.
-
-For each recommended job, explain why it's a good match based on the person's skills, experience level, and interests.
-Focus on highlighting the alignment between the job requirements and the candidate's profile.
-
-Keep in mind that the job recommendations should be practical and actionable, allowing the job seeker to apply for roles where they have a good chance of success.
-`,
-        },
-        {
           role: 'user',
-          content: `
+          content: {
+            type: 'text',
+            text: `
+You are a career advisor helping a job seeker find relevant jobs.
+
 Job Seeker Profile:
 - Skills: ${inputs.skills}
 - Experience Level: ${inputs.experienceLevel}
@@ -50,10 +42,10 @@ Job Seeker Profile:
 - Areas of Interest: ${inputs.jobSeekerInterests}
 - Job Type Preference: ${inputs.jobType}
 
-Please recommend relevant job opportunities from the list below, explaining why each job would be a good match:
-
-{{jobListings}}
-        `,
+Search for current job postings that fit this profile, then recommend the most suitable ones.
+For each, explain how the job requirements match the person's skills, experience level and interests. Recommend roles they have a good chance of getting.
+`,
+          },
         },
       ],
     };

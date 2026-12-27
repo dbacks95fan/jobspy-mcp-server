@@ -21,15 +21,12 @@ export const resumeFeedbackPrompt = server => server.prompt(
     return {
       messages: [
         {
-          role: 'system',
-          content: `
-You are a professional resume reviewer with expertise in helping job seekers improve their resumes for specific roles and industries.
-Provide comprehensive and constructive feedback on the resume text provided.
-`,
-        },
-        {
           role: 'user',
-          content: `
+          content: {
+            type: 'text',
+            text: `
+You are a professional resume reviewer helping a job seeker improve their resume for a specific role and industry.
+
 Please review the following resume for a ${inputs.experienceLevel} professional targeting a ${inputs.targetRole} position in the ${inputs.targetIndustry} industry.
 Provide specific, actionable feedback in these categories:
 1. Overall impression and effectiveness
@@ -41,7 +38,8 @@ Provide specific, actionable feedback in these categories:
 
 Resume:
 ${inputs.resumeText}
-          `,
+`,
+          },
         },
       ],
     };

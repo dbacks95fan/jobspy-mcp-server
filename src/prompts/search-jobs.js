@@ -22,15 +22,10 @@ export const searchJobsPrompt = server => server.prompt(
     return {
       messages: [
         {
-          role: 'system',
-          content: `
-You are a helpful assistant who helps users search for jobs by understanding their job search requirements.
-Based on the user query, extract the search parameters needed to find relevant jobs.
-`,
-        },
-        {
           role: 'user',
-          content: `
+          content: {
+            type: 'text',
+            text: `
 Extract search parameters from the following job search query: "${inputs.query}"
 
 Provide the following information:
@@ -39,7 +34,8 @@ Provide the following information:
 3. Any specific companies mentioned
 4. Job type preferences (full-time, part-time, contract, etc.)
 5. Experience level requirements (entry, mid, senior)
-        `,
+`,
+          },
         },
       ],
     };
