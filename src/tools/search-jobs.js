@@ -226,7 +226,11 @@ export async function searchJobsHandler(params, deps = {}) {
 export const searchJobsTool = (server, sseManager) =>
   server.tool(
     'search_jobs',
-    'Search for jobs across various job listing websites',
+    'Search job boards and return matching postings as JSON: count, message and a jobs array ' +
+      'with camelCase fields. Use it to find postings; use fetch_descriptions to read the full ' +
+      'text of ones you already have. With metadataOnly true, descriptions are left out of the ' +
+      'response and kept on the server for fetch_descriptions. With maxResponseChars set, jobs ' +
+      'that do not fit are dropped, and totalFound and omittedForSize say how many.',
     searchParams,
     async (params, extra) => {
       let progressInterval;
